@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="شعار درع الوعي">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b3b5c"/>
+      <stop offset="55%" stop-color="#0f5f7a"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4" stroke-dasharray="14 14"/>
+  <path d="M256 76 L402 132 V246 C402 341 339 415 256 446 C173 415 110 341 110 246 V132 Z" fill="url(#shield)"/>
+  <path d="M256 108 L372 153 V244 C372 320 322 380 256 406 C190 380 140 320 140 244 V153 Z" fill="#0b3b5c" fill-opacity="0.08"/>
+  <path d="M180 246 Q256 178 332 246 Q256 314 180 246 Z" fill="#0b3b5c"/>
+  <circle cx="256" cy="246" r="34" fill="#10b981"/>
+  <circle cx="256" cy="246" r="16" fill="#ffffff"/>
+  <circle cx="246" cy="236" r="6" fill="#0b3b5c" fill-opacity="0.45"/>
+  <path d="M214 334 L244 360 L304 298" fill="none" stroke="#0f766e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+</svg>
