@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>درع الوعي — كاشف الروابط والأخبار المضللة</title>
+  <meta name="description" content="منصة عربية تفاعلية (PWA) تعمل بدون تسجيل دخول لفحص الروابط المشبوهة والرسائل والأخبار المضللة وحماية الطلاب وأولياء الأمور.">
+  <meta name="theme-color" content="#0b3b5c">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#scanner" class="brand" data-nav="scanner">
+        <img src="/assets/icon.svg" alt="شعار درع الوعي" class="brand-icon" width="42" height="42">
+        <div>
+          <span class="brand-title">درع الوعي</span>
+          <span class="brand-sub">كاشف الروابط والأخبار المضللة</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-btn active" data-nav="scanner" type="button">🛡️ الفاحص</button>
+        <button class="nav-btn" data-nav="quiz" type="button">🎯 اختبر وعيك</button>
+        <button class="nav-btn" data-nav="history" type="button">🕘 السجل</button>
+        <button class="nav-btn" data-nav="about" type="button">ℹ️ عن المشروع</button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="installBtn" class="btn btn-secondary btn-sm hidden" type="button">📲 تثبيت التطبيق</button>
+        <button id="themeToggle" class="icon-btn" type="button" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================== الصفحة الرئيسية: الفاحص ========================== -->
+    <section id="view-scanner" class="page-view active">
+      <div class="hero">
+        <div class="container hero-content">
+          <div>
+            <div class="hero-pill">✨ مشروع مشارك في جائزة الدولة للمبدع الصغير 2027 — الدورة السابعة</div>
+            <h1>احمِ نفسك وأسرتك من <span>الروابط المزيّفة</span> والأخبار المضلّلة</h1>
+            <p>
+              أداة عربية ذكية ومبسطة تفحص الروابط والرسائل في ثوانٍ بدون أي تسجيل دخول أو كلمة مرور،
+              وتشرح لك سبب الخطورة بلغة سهلة مع خطوات عملية للتحقق.
+            </p>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+              <button class="btn btn-secondary" type="button" id="heroDemoBtn">⚡ جرّب مثالاً الآن</button>
+              <button class="btn btn-secondary" type="button" data-nav="about" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);">📖 عن المشروع</button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <strong>+25</strong>
+              <span>مؤشر تصيد وتضليل</span>
+            </div>
+            <div class="stat-card">
+              <strong>100%</strong>
+              <span>خصوصية وفحص محلي</span>
+            </div>
+            <div class="stat-card">
+              <strong>PWA</strong>
+              <span>يعمل بدون إنترنت</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container scanner-wrap">
+        <div class="card">
+          <div class="mode-tabs" role="tablist" aria-label="نوع الفحص">
+            <button class="mode-tab active" data-mode="auto" role="tab" aria-selected="true" type="button">✨ كشف تلقائي</button>
+            <button class="mode-tab" data-mode="url" role="tab" aria-selected="false" type="button">🔗 فحص رابط</button>
+            <button class="mode-tab" data-mode="text" role="tab" aria-selected="false" type="button">💬 رسالة / خبر</button>
+            <button class="mode-tab" data-mode="file" role="tab" aria-selected="false" type="button">📁 فحص ملف</button>
+            <button class="mode-tab" data-mode="batch" role="tab" aria-selected="false" type="button">📋 دفعة روابط</button>
+            <button class="mode-tab" data-mode="compare" role="tab" aria-selected="false" type="button">⚖️ مقارنة رابطين</button>
+          </div>
+
+          <!-- وضع الفحص النصي / الرابط -->
+          <div id="panelStandard">
+            <label for="scanInput" class="scanner-input-label" id="inputLabel">
+              الصق رابطاً مشبوهاً أو رسالة/خبراً متداولاً لفحصه فوراً:
+            </label>
+            <textarea
+              id="scanInput"
+              class="scanner-textarea"
+              placeholder="مثال: http://egyptpost-verify-parcel.xyz/login  أو  الصق نص رسالة واتساب مشبوهة..."
+            ></textarea>
+
+            <div class="scanner-actions">
+              <div class="action-group">
+                <button id="analyzeBtn" class="btn btn-primary" type="button">🔍 افحص الآن</button>
+                <button id="pasteBtn" class="btn btn-secondary" type="button">📋 لصق</button>
+                <button id="clearBtn" class="btn btn-secondary" type="button">🧹 مسح</button>
+              </div>
+              <span class="privacy-note">🔒 الفحص يتم محلياً على جهازك — لا تُحفظ بياناتك على أي خادم.</span>
+            </div>
+          </div>
+
+          <!-- وضع فحص الملفات (سحب وإفلات / رفع ملف حقيقي) -->
+          <div id="panelFile" class="hidden">
+            <div id="fileDropzone" class="dropzone" role="button" tabindex="0" aria-label="اختر أو اسحب ملفاً للفحص">
+              <div class="dropzone-icon">📂</div>
+              <strong>اسحب أي ملف وأفلته هنا — أو اضغط لاختيار ملف من جهازك</strong>
+              <span>يدعم PDF, DOCX, APK, EXE, ZIP, TXT, EML, HTML, الصور وغيرها — يحسب بصمة SHA-256 ويكشف البصمة السحرية (Magic Bytes) والامتداد المزدوج محلياً دون رفع الملف للإنترنت!</span>
+            </div>
+            <input id="fileInput" type="file" class="hidden">
+            <div class="quick-sim-row">
+              <span style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">⚡ محاكاة آمنة للمحكّمين:</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-sim-file="spoofed-pdf">📄 ملف PDF مموّه (EXE)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-sim-file="double-ext">📦 فاتورة مزدوجة (.pdf.exe)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-sim-file="eml-phish">✉️ رسالة بريد (.eml)</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-sim-file="safe-pdf">✅ مستند PDF سليم</button>
+            </div>
+          </div>
+
+          <!-- وضع فحص دفعة روابط -->
+          <div id="panelBatch" class="hidden">
+            <label for="batchInput" class="scanner-input-label">
+              ألصق عدة روابط (رابط واحد في كل سطر — حتى 30 رابطاً) لفحصها كلها دفعة واحدة:
+            </label>
+            <textarea
+              id="batchInput"
+              class="scanner-textarea"
+              placeholder="https://www.ckp.eg&#10;http://egyptpost-verify-parcel.xyz/login&#10;https://bit.ly/3xFakePrize2026"
+            ></textarea>
+            <div class="scanner-actions">
+              <div class="action-group">
+                <button id="runBatchBtn" class="btn btn-primary" type="button">🚀 افحص جميع الروابط</button>
+                <button id="loadBatchSampleBtn" class="btn btn-secondary" type="button">⚡ تحميل عينة (5 روابط)</button>
+                <button id="clearBatchBtn" class="btn btn-secondary" type="button">🧹 مسح</button>
+              </div>
+              <span class="privacy-note">📊 تُرتّب النتائج تلقائياً من الأخطر إلى الأكثر أماناً.</span>
+            </div>
+          </div>
+
+          <!-- وضع مقارنة رابطين -->
+          <div id="panelCompare" class="hidden">
+            <div class="compare-inputs">
+              <div>
+                <label for="compareOfficial" class="scanner-input-label">✅ الرابط الرسمي الموثوق:</label>
+                <input id="compareOfficial" class="input-field" type="text" placeholder="https://www.egyptpost.org">
+              </div>
+              <div>
+                <label for="compareSuspect" class="scanner-input-label">⚠️ الرابط المشبوه للمقارنة:</label>
+                <input id="compareSuspect" class="input-field" type="text" placeholder="http://egyptpost-verify-parcel.xyz/login">
+              </div>
+            </div>
+            <div class="scanner-actions">
+              <div class="action-group">
+                <button id="runCompareBtn" class="btn btn-primary" type="button">⚖️ قارن الرابطين الآن</button>
+                <button id="loadCompareSampleBtn" class="btn btn-secondary" type="button">⚡ مثال مقارنة جاهز</button>
+              </div>
+              <span class="privacy-note">🔍 يكشف اختلاف النطاق والبروتوكول والامتداد فوراً.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- نتيجة الفحص -->
+        <div id="resultPanel" class="result-panel hidden" aria-live="polite">
+          <div class="result-header">
+            <div class="gauge-box">
+              <svg class="gauge-svg" viewBox="0 0 150 150" aria-hidden="true">
+                <circle class="gauge-track" cx="75" cy="75" r="65"></circle>
+                <circle id="gaugeFill" class="gauge-fill" cx="75" cy="75" r="65"></circle>
+              </svg>
+              <div class="gauge-center">
+                <span id="gaugeScore" class="gauge-score">0</span>
+                <span class="gauge-label">من 100 درجة خطر</span>
+              </div>
+            </div>
+
+            <div>
+              <span id="verdictBadge" class="verdict-badge low">مؤشر منخفض</span>
+              <h2 id="verdictTitle" class="verdict-title">النتيجة</h2>
+              <p id="verdictSummary" class="verdict-summary"></p>
+              <div id="metaChips" class="meta-chips"></div>
+              <div style="margin-top:0.9rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button id="copyReportBtn" class="btn btn-secondary btn-sm" type="button">📄 نسخ التقرير</button>
+                <button id="printReportBtn" class="btn btn-secondary btn-sm" type="button">🖨️ طباعة / حفظ PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div>
+              <h3 class="section-subtitle">🔎 تفاصيل المؤشرات المكتشفة</h3>
+              <div id="findingsList" class="finding-list"></div>
+            </div>
+
+            <div>
+              <h3 class="section-subtitle">✅ خطوات التحقق الموصى بها</h3>
+              <div class="tips-box">
+                <ul id="tipsList" class="tips-list"></ul>
+              </div>
+
+              <div id="aiBox" class="ai-box hidden">
+                <div class="ai-box-header">
+                  <span>🤖 تحليل الذكاء الاصطناعي الإضافي (Gemini)</span>
+                  <span id="aiBadge" style="font-size:0.75rem; opacity:0.85;"></span>
+                </div>
+                <div id="aiContent"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="hashBox" class="hash-box hidden">
+            <div>
+              <strong style="font-size:0.84rem; display:block;">🔑 بصمة الملف الرقمية (SHA-256) — تُحسب محلياً على جهازك:</strong>
+              <code id="hashValue"></code>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button id="copyHashBtn" class="btn btn-secondary btn-sm" type="button">نسخ البصمة</button>
+              <a id="vtHashLink" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">فحص في VirusTotal ↗</a>
+            </div>
+          </div>
+
+          <div id="urlXrayBox" class="url-xray hidden">
+            <h3 class="section-subtitle" style="margin-bottom:0.25rem;">🔬 تشريح الرابط (أين يختبئ النطاق الحقيقي؟)</h3>
+            <p style="margin:0; font-size:0.84rem; color:var(--text-muted);">
+              لاحظ الجزء المظلّل باعتباره <strong>النطاق الحقيقي</strong> الذي يتجه إليه المتصفح فعلياً — وليس ما يكتبه المحتال قبله أو بعده.
+            </p>
+            <div id="urlXrayTrack" class="xray-track"></div>
+          </div>
+
+          <div id="embeddedUrlsBox" class="embedded-urls hidden">
+            <h3 class="section-subtitle">🔗 الروابط المستخرجة تلقائياً من داخل الرسالة</h3>
+            <div id="embeddedUrlsList"></div>
+          </div>
+        </div>
+
+        <!-- نتائج فحص الدفعة -->
+        <div id="batchResultPanel" class="result-panel hidden" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.9rem;">
+            <h2 style="margin:0; font-size:1.25rem;">📊 نتائج فحص دفعة الروابط</h2>
+            <button id="exportBatchCsvBtn" class="btn btn-secondary btn-sm" type="button">⬇️ تحميل التقرير CSV</button>
+          </div>
+          <div id="batchSummaryBar" class="batch-summary-bar"></div>
+          <div class="batch-table-wrap">
+            <table class="batch-table" id="batchTable"></table>
+          </div>
+        </div>
+
+        <!-- نتائج مقارنة رابطين -->
+        <div id="compareResultPanel" class="result-panel hidden" aria-live="polite">
+          <h2 style="margin:0 0 0.85rem; font-size:1.25rem;">⚖️ نتيجة مقارنة الرابطين</h2>
+          <div id="compareDiffs"></div>
+          <div id="compareCards" class="compare-cards"></div>
+        </div>
+
+        <!-- أمثلة جاهزة بنقرة واحدة للمحكمين -->
+        <section class="examples-section">
+          <div class="section-head">
+            <h2>⚡ أمثلة جاهزة للتجربة بنقرة واحدة (مخصّصة للمحكّمين والطلاب)</h2>
+            <p>اضغط على أي بطاقة لتحميل المثال وتشغيل التحليل الفوري ومشاهدة شرح الأسباب.</p>
+          </div>
+          <div id="examplesGrid" class="examples-grid"></div>
+        </section>
+
+        <!-- مميزات المشروع -->
+        <section class="features-strip">
+          <div class="feature-box">
+            <div class="feature-icon">🔗</div>
+            <h3>كشف انتحال الهوية والروابط</h3>
+            <p>يرصد الروابط غير المشفّرة، عناوين IP، الروابط المختصرة، الخداع بالرمز (@)، وتقليد الجهات المصرية والعالمية.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🧠</div>
+            <h3>تحليل لغة التلاعب والشائعات</h3>
+            <p>يكشف عبارات الاستعجال، طلب رموز OTP، المنح الوهمية، التحويلات المالية المشبوهة، وشائعات «انشرها قبل الحذف».</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">🤖</div>
+            <h3>جاهزية الدمج مع الذكاء الاصطناعي</h3>
+            <p>يعمل فورياً بمحرك محلي دقيق، مع نقطة نهاية آمنة (/api/analyze) تدعم Gemini API عبر Cloudflare Workers دون كشف المفتاح.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">📲</div>
+            <h3>تطبيق ويب تقدمي (PWA)</h3>
+            <p>متجاوب مع الهواتف والحواسيب، قابل للتثبيت على الشاشة الرئيسية، ويعمل حتى في حالة انقطاع الإنترنت.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========================== صفحة الاختبار التفاعلي ========================== -->
+    <section id="view-quiz" class="page-view">
+      <div class="container page-section">
+        <div class="section-head">
+          <h2>🎯 اختبر وعيك السيبراني (5 مواقف واقعية)</h2>
+          <p>درّب نفسك وأسرتك على اكتشاف التصيد والشائعات من خلال سيناريوهات قصيرة مشابهة لما يحدث يومياً.</p>
+        </div>
+
+        <div class="card" id="quizCard">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <strong id="quizCounter">السؤال 1 من 5</strong>
+            <span id="quizScoreBadge" class="verdict-badge low">النتيجة: 0 / 5</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div id="quizProgressFill" class="quiz-progress-fill" style="width:20%;"></div>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== صفحة السجل المحلي ========================== -->
+    <section id="view-history" class="page-view">
+      <div class="container page-section">
+        <div class="section-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <h2>🕘 سجل الفحوصات المحلي</h2>
+            <p>يُحفظ داخل متصفحك فقط (LocalStorage) لمتابعة الفحوصات السابقة ولا يُرسل لأي جهة خارجية.</p>
+          </div>
+          <button id="clearHistoryBtn" class="btn btn-danger-outline btn-sm" type="button">🗑️ مسح السجل</button>
+        </div>
+
+        <div class="history-stats" id="historyStats"></div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- ========================== صفحة عن المشروع والإفصاح ========================== -->
+    <section id="view-about" class="page-view">
+      <div class="container page-section">
+        <div class="dev-banner">
+          <div>
+            <h3>🛡️ درع الوعي — تطوير فردي: محمد مدحت محمود أبو العلا</h3>
+            <p>طالب (16 سنة — ثانية بكالوريا) | مدرسة المنار الإسلامية لغات | جائزة الدولة للمبدع الصغير — الدورة السابعة 2027</p>
+            <p style="margin-top:0.35rem; opacity:0.88;">المجال: الإبداع والابتكار • الفرع: التطبيقات والمواقع الإلكترونية • المحور: الأمن السيبراني والمواطنة الرقمية</p>
+          </div>
+          <div style="text-align:left;">
+            <span class="hero-pill" style="margin:0;">الفئة العمرية الثانية (12–18 سنة)</span>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3 class="section-subtitle">🎯 المشكلة والفئة المستهدفة</h3>
+            <p>
+              يتعرض الطلاب وأولياء الأمور يومياً لرسائل احتيال عبر واتساب ووسائل التواصل تنتحل أسماء البنوك
+              والبريد المصري وشركات الاتصالات والمنح الدراسية، بالإضافة إلى شائعات تعليمية وطبية بلا مصدر.
+              كثير من الأدوات العالمية متاحة باللغة الإنجليزية فقط أو تعرض تقارير تقنية يصعب على غير المتخصصين فهمها.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>الفئة المستهدفة:</strong> طلاب المدارس، أولياء الأمور، المعلمون، والمستخدم العربي العادي الباحث عن أداة سريعة وواضحة ومجانية.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="section-subtitle">⚙️ آلية العمل والتقنيات المستخدمة</h3>
+            <ul class="tips-list">
+              <li><strong>الواجهة الأمامية:</strong> HTML5 / CSS3 / JavaScript (ES Modules) بتصميم RTL متجاوب بالكامل.</li>
+              <li><strong>التطبيق التقدمي (PWA):</strong> Web App Manifest + Service Worker للعمل دون إنترنت.</li>
+              <li><strong>الاستضافة والأمان:</strong> Cloudflare Workers مع ترويسات أمان (CSP, HSTS, X-Frame-Options).</li>
+              <li><strong>محرك التحليل:</strong> أكثر من 25 قاعدة فحص محلية للروابط والنصوص العربية والإنجليزية مع استخراج الروابط داخل الرسائل تلقائياً.</li>
+              <li><strong>الذكاء الاصطناعي الاختياري:</strong> نقطة نهاية خادمية آمنة <code>/api/analyze</code> جاهزة للربط مع Google Gemini API عبر متغير بيئة محمي.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 class="section-subtitle">🧑‍💻 دوري الفعلي في التنفيذ والإفصاح عن الأدوات</h3>
+            <p>
+              التزاماً بالشفافية العلمية، قام المتسابق <strong>محمد مدحت محمود أبو العلا</strong> بتحديد المشكلة،
+              واختيار قواعد اكتشاف التصيد والشائعات المناسبة للسياق المصري والعربي، وتصميم تجربة الاستخدام
+              واختبار الأمثلة الواقعية والتحقق من عمل الموقع كـ PWA ونشره بدون كلمات مرور.
+            </p>
+            <p style="margin-bottom:0;">
+              <strong>الإفصاح عن الذكاء الاصطناعي:</strong> استُعين بأدوات ذكاء اصطناعي مساعدة أثناء تطوير الكود،
+              ومراجعة التنسيق، وتجهيز ملف التقديم وسكريبت الشرح، مع اختبار ومراجعة كل وظيفة يدوياً وآلياً.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="section-subtitle">⚖️ حدود الأداة (الشفافية التقنية)</h3>
+            <ul class="tips-list">
+              <li>لا تقوم الأداة بفتح الروابط فعلياً أو تنزيل محتواها لحماية جهاز المستخدم وخصوصيته.</li>
+              <li>تعتمد على تحليل البنية اللغوية والتقنية (Heuristic Analysis) وليست بديلاً عن برامج مكافحة الفيروسات.</li>
+              <li>قد توجد مواقع ضارة جديدة تبدو سليمة شكلياً، لذا يُنصح دائماً بالتحقق من المصدر الرسمي.</li>
+              <li>تُحفظ نتائج السجل محلياً فقط داخل متصفح المستخدم (LocalStorage) دون قاعدة بيانات مركزية.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.1rem;">
+          <h3 class="section-subtitle">📊 مقارنة «درع الوعي» بالأدوات الموجودة حالياً</h3>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>وجه المقارنة</th>
+                  <th>درع الوعي (مشروعنا)</th>
+                  <th>أدوات الفحص العالمية (مثل VirusTotal)</th>
+                  <th>الاعتماد على الفحص اليدوي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>اللغة وتبسيط الشرح</strong></td>
+                  <td>عربية مبسطة تشرح <em>سبب</em> الخطورة</td>
+                  <td>واجهة تقنية أغلبها بالإنجليزية</td>
+                  <td>يعتمد على خبرة المستخدم</td>
+                </tr>
+                <tr>
+                  <td><strong>فحص النصوص والشائعات المصرية</strong></td>
+                  <td>✅ مدمج (منح، فودافون كاش، OTP، انشرها)</td>
+                  <td>❌ يركز غالباً على الروابط والملفات فقط</td>
+                  <td>يحتاج وقتاً وجهداً</td>
+                </tr>
+                <tr>
+                  <td><strong>الخصوصية والعمل بدون إنترنت</strong></td>
+                  <td>✅ فحص محلي + PWA أوفلاين</td>
+                  <td>❌ يتطلب إنترنت ويرسل البيانات للخادم</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>تسجيل دخول / كلمة مرور</strong></td>
+                  <td>❌ مفتوح فوراً بدون أي قيود</td>
+                  <td>غالباً يطلب حساباً لبعض المزايا</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td><strong>التدريب التفاعلي للمستخدم</strong></td>
+                  <td>✅ اختبار مواطنة رقمية مدمج</td>
+                  <td>❌ غير متوفر</td>
+                  <td>❌ غير متوفر</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>درع الوعي</strong> — تطوير الطالب <strong>محمد مدحت محمود أبو العلا</strong> (مدرسة المنار الإسلامية لغات)
+      </div>
+      <div>
+        جائزة الدولة للمبدع الصغير — الدورة السابعة 2027 • محور الأمن السيبراني والمواطنة الرقمية
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
