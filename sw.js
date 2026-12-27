@@ -1,15 +1,15 @@
-const CACHE_NAME = 'dir-al-wai-v1';
+const CACHE_NAME = 'dir-al-wai-v2';
 const ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/analyzer.js',
-  '/examples.js',
-  '/app.js',
-  '/manifest.json',
-  '/assets/icon.svg',
-  '/assets/icon-192.png',
-  '/assets/icon-512.png'
+  './',
+  './index.html',
+  './styles.css',
+  './analyzer.js',
+  './examples.js',
+  './app.js',
+  './manifest.json',
+  './assets/icon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
